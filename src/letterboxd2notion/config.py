@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     tmdb_api_key: str = Field(alias="TMDB_API_KEY")
 
     # Letterboxd configuration
-    letterboxd_username: str = Field(default="michaelfromyeg", alias="LETTERBOXD_USERNAME")
+    letterboxd_username: str = Field(alias="LETTERBOXD_USERNAME")
 
     # Sync configuration
     rate_limit_delay: float = Field(default=0.35, description="Seconds between API calls")
