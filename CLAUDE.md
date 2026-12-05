@@ -82,3 +82,10 @@ Required `.env` variables:
 - `beautifulsoup4` / `lxml` - HTML/XML parsing
 - `ruff` - Linting and formatting
 - `ty` - Type checking
+
+
+## Shared agent operating standard
+
+For cross-project collaboration, shared context, Notion Skills, memory/retrieval, and recurring agent-failure diagnosis, also follow the [Shared Agent Operating Standard v0.1.22](https://app.notion.com/p/424f074716a88169a637e972d1571f0f). When working with Notion, read and follow the [Notion Agent Operating Guide v0.0.6](https://app.notion.com/p/417f074716a881a9badaef7dc96ca1e5) once per session before project or personal work and before Notion writes.
+
+These shared references supplement—not replace—the project-specific architecture, workflow, and safety constraints in this repository. Apply both; if a genuine conflict cannot be reconciled, stop and ask rather than weakening a project-specific constraint.
