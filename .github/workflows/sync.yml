@@ -17,11 +17,15 @@ jobs:
         env:
           LETTERBOXD_USERNAME: ${{ secrets.LETTERBOXD_USERNAME }}
         run: |
-          if [ -z "$LETTERBOXD_USERNAME" ]; then
+          username="$(printf '%s' "$LETTERBOXD_USERNAME" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          if [ -z "$username" ]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Skipping sync: configure the LETTERBOXD_USERNAME repository secret first."
+            echo "::notice::Skipping sync: configure a non-empty LETTERBOXD_USERNAME repository secret first."
           else
+            # The trimmed value can differ from the stored secret, so mask it too (public logs).
+            echo "::add-mask::$username"
             echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "username=$username" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/checkout@v7
@@ -46,4 +50,4 @@ jobs:
           TOKEN_V3: ${{ secrets.TOKEN_V3 }}
           DATABASE_ID: ${{ secrets.DATABASE_ID }}
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
-          LETTERBOXD_USERNAME: ${{ secrets.LETTERBOXD_USERNAME }}
+          LETTERBOXD_USERNAME: ${{ steps.preflight.outputs.username }}
