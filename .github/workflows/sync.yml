@@ -11,18 +11,36 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      # Do not install dependencies or call the RSS endpoint until the account is configured.
+      - name: Verify Letterboxd username
+        id: preflight
+        env:
+          LETTERBOXD_USERNAME: ${{ secrets.LETTERBOXD_USERNAME }}
+        run: |
+          if [ -z "$LETTERBOXD_USERNAME" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipping sync: configure the LETTERBOXD_USERNAME repository secret first."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/checkout@v7
+        if: steps.preflight.outputs.configured == 'true'
 
       - name: Install uv
+        if: steps.preflight.outputs.configured == 'true'
         uses: astral-sh/setup-uv@v7
 
       - name: Set up Python
+        if: steps.preflight.outputs.configured == 'true'
         run: uv python install
 
       - name: Install dependencies
+        if: steps.preflight.outputs.configured == 'true'
         run: uv sync
 
       - name: Sync from RSS
+        if: steps.preflight.outputs.configured == 'true'
         run: uv run letterboxd2notion sync
         env:
           TOKEN_V3: ${{ secrets.TOKEN_V3 }}
