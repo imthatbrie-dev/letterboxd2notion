@@ -15,13 +15,15 @@ jobs:
       - name: Verify Letterboxd username
         id: preflight
         env:
-          LETTERBOXD_USERNAME: ${{ secrets.LETTERBOXD_USERNAME }}
+          LETTERBOXD_USERNAME: ${{ steps.preflight.outputs.username }}
         run: |
-          if [ -z "$LETTERBOXD_USERNAME" ]; then
+          username="$(printf '%s' "$LETTERBOXD_USERNAME" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+          if [ -z "$username" ]; then
             echo "configured=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Skipping sync: configure the LETTERBOXD_USERNAME repository secret first."
+            echo "::notice::Skipping sync: configure a non-empty LETTERBOXD_USERNAME repository secret first."
           else
             echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "username=$username" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/checkout@v7
