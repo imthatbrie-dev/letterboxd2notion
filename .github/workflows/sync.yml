@@ -22,6 +22,8 @@ jobs:
             echo "configured=false" >> "$GITHUB_OUTPUT"
             echo "::notice::Skipping sync: configure a non-empty LETTERBOXD_USERNAME repository secret first."
           else
+            # The trimmed value can differ from the stored secret, so mask it too (public logs).
+            echo "::add-mask::$username"
             echo "configured=true" >> "$GITHUB_OUTPUT"
             echo "username=$username" >> "$GITHUB_OUTPUT"
           fi
