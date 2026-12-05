@@ -11,6 +11,16 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      # Do not install dependencies or call the RSS endpoint until the account is configured.
+      - name: Verify Letterboxd username
+        env:
+          LETTERBOXD_USERNAME: ${{ secrets.LETTERBOXD_USERNAME }}
+        run: |
+          if [ -z "$LETTERBOXD_USERNAME" ]; then
+            echo "::notice::Skipping sync: configure the LETTERBOXD_USERNAME repository secret first."
+            exit 0
+          fi
+
       - uses: actions/checkout@v7
 
       - name: Install uv
